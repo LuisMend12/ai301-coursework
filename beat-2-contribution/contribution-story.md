@@ -179,7 +179,7 @@ Atomic replace, it's the smallest fix for the crash. My fix does not handle lost
 
 One deviation from my initial approach was that I misunderstood how the cache path was constructed. I had to go back to the source code to identify the correct path before continuing with the reproduction script. I also decided to compare concurrent writes with sequential writes to better understand whether concurrency was responsible for the issue.
 
-Initially, I planned to use one writer and one reader with 10,000 iterations. However, I ended up using two writers and reducing the number of iterations to 200. As of right now, there have been no deviations from my proposed solution since I have not implemented the fix yet.
+Initially, I planned to use one writer and one reader with 10,000 iterations. However, I ended up using two writers to better replicate the conditions under which the actual bug occurs and reduced the number of iterations to 200. As of right now, there have been no deviations from my proposed solution since I have not implemented the fix yet.
 
 **Toolkit**
 
@@ -220,7 +220,7 @@ observable named is not a strategy.]
 
 - **2026-11-27:** I initially misunderstood how the cache path was constructed. After going through the source code, I was able to identify the correct path for my reproduction script.
 
-- **2026-11-29:** I worked on a reproduction script using two writers to compare concurrent and sequential writes to the cache. I also decided to use atomic file replacement as a potential solution to prevent readers from accessing partially written cache files.
+- **2026-11-29:** I worked on a reproduction script using two writers and compared concurrent and sequential writes to the cache. After observing that a process could read an empty cache file, I decided to use atomic file replacement as a potential solution to the race condition.
 
 **Toolkit**
 
@@ -275,10 +275,7 @@ If I were to work on another open source contribution, I would spend more time u
 
 ## Resources Used
 
-[What actually helped, not a reading list. List things this story
-already shows you using: the doc you followed to set the environment
-up, the thread that explained the bug, the person who answered you.
-One real entry beats ten plausible ones.]
-
-- [Link to documentation that helped]
-- [Discussion, issue, or post that helped]
+- [cluv Issue #283](https://github.com/mila-iqia/cluv/issues/283): Helped me understand the issue being reported and the circumstances under which the race condition occurs.
+- [cluv source code](https://github.com/mila-iqia/cluv): I used the source code to understand how the cache was being read and written, as well as how the cache path was constructed.
+- [cluv AGENTS.md](https://github.com/mila-iqia/cluv/blob/master/AGENTS.md): Helped me understand the contribution guidelines and coding conventions of the repository.
+- [Claude](https://claude.ai/): I used Claude to help me understand the codebase, troubleshoot problems with my local environment, and explore different approaches to reproducing and solving the race condition.
