@@ -54,7 +54,7 @@ happened; these entries are the toolkit's own timeline.
 All four entries are graded. Keep every heading below, and fill each
 one in the week it belongs to.
 
-**Unit 5: Working on my PR, fixing an issue on Shipnote**
+**Unit 5: Added a star rule and date range to the scout**
 
 I worked on the scout to find more issues, so that was also by setting the rule which set it to number of stars, and of a time range of 7 to 100 days. Nothing really broke, but some of the issues that I wanted to work on got taken by other people. Three of my scans on 2026-11-04 returned 0 issues before the 7–100 day range worked, which made me change the range of time for the scanner to find issues.
 
@@ -177,15 +177,16 @@ Atomic replace, it's the smallest fix for the crash. My fix does not handle lost
 2. Write to a temp file, then rename it over the cache. Use tempfile with dir set to the cache folder. Delete the temp file if the write fails.
 3. Rerun the script and the existing tests.
 
-[Record deviations here as they happen: what changed mid-build and
-why. A recorded deviation is honest work; silent drift is not.]
+One deviation from my initial approach was that I misunderstood how the cache path was constructed. I had to go back to the source code to identify the correct path before continuing with the reproduction script. I also decided to compare concurrent writes with sequential writes to better understand whether concurrency was responsible for the issue.
+
+Initially, I planned to use one writer and one reader with 10,000 iterations. However, I ended up using two writers and reducing the number of iterations to 200. As of right now, there have been no deviations from my proposed solution since I have not implemented the fix yet.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: Claude
+- What it produced: Helped me understand how the cache was being written and explore different approaches to solving the race condition.
+- Difficulties: I had to understand why concurrent processes were accessing an empty cache file and how to prevent this from happening.
+- What changed: After reviewing the source code and working on the reproduction script, I decided to use atomic file replacement instead of writing directly to the cache file.
 
 ---
 
@@ -207,23 +208,26 @@ observable named is not a strategy.]
 
 ## Implementation Notes
 
-[A running log, added to as you work. Date each entry. What you
-built, decisions you made when you made them, wrong turns included.]
+- **2026-11-04:** After running the scout three times and getting no issues, I decided to change the date range to 7–100 days to increase the number of potential issues.
 
-**[Date]**
+- **2026-11-09:** I decided to step away from Shipnote #3 and instead work on cluv #259.
 
-[Entry]
+- **2026-11-14:** While looking further into the issues, I noticed that #259 and #278 already had existing pull requests. Because of this, I decided to work on issue #283 instead.
 
-**[Date]**
+- **2026-11-15:** I claimed issue #283, forked the repository, and cloned it into my local environment. I also set up WSL, uv, and Python 3.13 since cluv does not directly support Windows.
 
-[Entry]
+- **2026-11-26:** While installing the dependencies using `uv sync`, my WSL environment froze. I resolved this by installing the dependencies without the development dependencies and installing the necessary pytest plugins separately. After this, all six existing cache tests passed.
+
+- **2026-11-27:** I initially misunderstood how the cache path was constructed. After going through the source code, I was able to identify the correct path for my reproduction script.
+
+- **2026-11-29:** I worked on a reproduction script using two writers to compare concurrent and sequential writes to the cache. I also decided to use atomic file replacement as a potential solution to prevent readers from accessing partially written cache files.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: Claude
+- What it produced: Helped me navigate the repository, understand the cache functions, and troubleshoot issues with my local environment.
+- Difficulties: My WSL environment froze while running `uv sync`, and I initially misunderstood how the cache path was constructed.
+- What changed: I installed the dependencies without the development dependencies and installed the necessary pytest plugins separately. I also went back to the source code to identify the correct cache path. After setting up my environment, all six existing cache tests passed.
 
 ---
 
@@ -257,16 +261,15 @@ opened.]
 
 **Technical Skills Gained**
 
-[What you learned technically, named concretely.]
+One of the things I learned while working on this issue was how race conditions can occur when multiple processes are accessing the same file. Before working on this issue, I had not really considered how a process could read an empty file while another process was writing to it. I also learned about atomic file replacement and how it can be used to prevent readers from accessing a file before its contents have been completely written.
 
 **Challenges Overcome**
 
-[What was hard and how you solved it; point at the real events, the
-Toolkit blocks above are full of them.]
+One of the challenges I encountered was getting familiar with a codebase that I had not worked with before. On November 26, my WSL environment froze while running `uv sync`, which I was able to resolve by installing the dependencies without the development dependencies. On November 27, I also realized that I had misunderstood how the cache path was constructed, so I had to go back to the source code to identify the correct path before continuing with my reproduction script.
 
 **What I'd Do Differently Next Time**
 
-[Reflection on your process.]
+If I were to work on another open source contribution, I would spend more time understanding the structure of the repository and its dependencies before trying to implement a solution. I would also try to reproduce the issue earlier and establish a baseline so that I have something to compare my solution against. Another thing I would do differently is check the status of the issues more frequently since some of the issues I initially wanted to work on already had pull requests by the time I started working on them.
 
 ---
 
