@@ -126,10 +126,7 @@ cache.py: read_cache, write_cache, and disable_cluster
 
 **Environment Setup**
 
-[What a stranger would need to stand this up: your operating system,
-the relevant versions (language, runtime, package manager, the project
-itself), and how you set the project up. Then the challenges you faced
-and how you solved them, or that none came up.]
+I used WSL with Ubuntu 22.04 on Windows 11 since cluv does not directly support Windows. I used uv version 0.13.8 as my package manager and installed Python 3.13.18 through uv since the project requires Python 3.13. I forked the original `mila-iqia/cluv` repository to `LuisMend12/cluv`, cloned it into `~/cluv`, and worked on the `fix/cache-race-283` branch. One of the difficulties I encountered during the environment setup was that running `uv sync` caused WSL to hang, apparently due to the development dependencies pulling in PyTorch through torchvision. To solve this issue, I restarted WSL using `wsl --shutdown` and ran `uv sync --no-dev` to install the dependencies without the development dependencies. I then installed the required pytest plugins separately. After setting up the environment, I ran the existing tests in `tests/test_cache.py`, and all six tests passed.
 
 **Steps to Reproduce**
 
