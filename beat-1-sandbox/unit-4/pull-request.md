@@ -40,14 +40,16 @@ Two startup attempts before the first completed run were interrupted: Windows cp
 scored). Name it by id, say what your rubric decided and what the gold label said, and
 explain why your rubric read it that way.]
 
-For pkg-11, my skill returned reject while the gold label was accept. The failing check was plan_fidelity. The grader said the description claimed tests for escaped, unescaped, and double-backslash cases, but it only identified escaped and double-backslash cases in the added test. It also flagged ‘One function touched’ because the diff modified one function and added a helper. All other checks passed. I agree with this rejection because shows that we can have the case where the gold label can mislabeled an skill that was rejected as accepted.
+For pkg-11, my skill returned reject while the gold label was accept. The failing check was plan_fidelity. The grader said the description claimed tests for escaped, unescaped, and double-backslash cases, but it only identified escaped and double-backslash cases in the added test. It also flagged ‘One function touched’ because the diff modified one function and added a helper. All other checks passed. I disagree with the rejection of pkg-11 because the grader missed that input 1 already tests the unescaped case. The check is too strict because it rejects the package for any inaccuracy in the description, even when the actual implementation covers what was intended.
 **Check rationale**
 
 [Quote one check from the `rubric.md` you uploaded to `tools/pr-precheck/`, exactly as it reads now.
 Then say why it reads that way â€” what you revised to get there, or what you rejected in
 favour of it.]
 
-| plan_fidelity | Plan context's scope, files, exclusions, and deviations against every diff hunk; description against both | Every added, omitted, or changed behavior is accounted for by the plan or explicit deviation notes, and the description accurately states what this diff delivers and leaves out. An honestly recorded shortfall can pass; claiming completion for missing work or silently expanding scope fails. | required |
+| observable_test_evidence | Candidate test evidence against the repro steps and plan's test plan | Evidence identifies the original observable behavior and shows the branch's result for the same scenario, with an assertion, output, status, or other concrete outcome that tests the claimed change. Specific narrative results count as evidence; raw logs, numerical exit codes, and separate transcripts for every control are not mandatory. Relevant planned tests have results or explicit limitations. A disclosed remaining failure can pass when the evidence makes the actual outcome clear. A promise to test, an expected result with no run, or only "tests pass" fails. | required |
+
+In run 1, the check was too strict because it required raw test output, which caused pkg-13 to get rejected even though it provided specific test results. I added a sentence to allow specific narrative results to count as evidence, and pkg-13 was accepted in run 2. What matters for the main bug is showing that the test failed before the fix and passed afterward. The test command should also be included so someone else can run it instead of just trusting that the tests passed. The canaries pkg-04 and pkg-07 still got rejected, so the change did not make the check too lenient.
 
 **Trade-offs**
 
@@ -56,7 +58,7 @@ result it changes, a canary you re-ran with `--only`, a case you accept it will 
 stated reason nothing changed elsewhere. "Nothing changed, and here is how I know" earns
 the point in full when the reason follows.]
 
-The trade-off I see is that a strict fidelity check can catch descriptions that overstate the work, but it can also reject a PR over wording that may not affect the fix. Pkg-11 shows this risk: the grader rejected it even though the other four checks passed and gold accepted it. I would change rule because PRs can get rejected only based on its wording that is not a reasonable trade-off and a new rule would help.
+I would change `plan_fidelity` to allow small wording differences in the description as long as they don't misrepresent what was implemented. I would also have the grader look at the actual test inputs before deciding that a test case is missing. Making the check too strict can cause good PRs to get rejected, but making it too lenient can allow inaccurate claims to pass.
 
 ---
 
