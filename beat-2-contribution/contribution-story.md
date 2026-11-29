@@ -169,14 +169,13 @@ write_cache empties the file and the other reads it empty.
 
 **Proposed Solution**
 
-[High-level description of your fix approach, and what you are
-deliberately NOT changing.]
+Atomic replace, it's the smallest fix for the crash. My fix does not handle lost updates, and I'm not changing save_job or load_jobs.
 
 **Implementation Plan**
 
-1. [Modify file X to do Y]
-2. [Add or change Z]
-3. [Update tests]
+1. Change write_cache in cache.py.
+2. Write to a temp file, then rename it over the cache. Use tempfile with dir set to the cache folder. Delete the temp file if the write fails.
+3. Rerun the script and the existing tests.
 
 [Record deviations here as they happen: what changed mid-build and
 why. A recorded deviation is honest work; silent drift is not.]
