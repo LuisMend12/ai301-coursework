@@ -165,8 +165,7 @@ I used WSL with Ubuntu 22.04 on Windows 11 since cluv does not directly support 
 
 **Analysis**
 
-[Your analysis of the root cause: what is causing the issue, traced
-to the files and functions involved.]
+write_cache empties the file and the other reads it empty.
 
 **Proposed Solution**
 
