@@ -130,24 +130,34 @@ I used WSL with Ubuntu 22.04 on Windows 11 since cluv does not directly support 
 
 **Steps to Reproduce**
 
-1. [Step 1]
-2. [Step 2]
-3. [Observed result]
+1. Check out the fix branch.
+2. Run the script from ~/cluv with uv run.
+3. Concurrent shows ValidationErrors, sequential shows 0.
 
 **Reproduction Evidence**
 
-- **Commit showing reproduction:** [link to commit in your fork]
-- **Screenshots/logs:** [if applicable]
-- **My findings:** [what you discovered during reproduction; an
-  honest, evidenced cannot-reproduce that led you to re-pick or ask
-  the maintainer belongs here and costs you nothing]
+- **Commit showing reproduction:** https://github.com/LuisMend12/cluv/commit/4bd9c7b
+- **Screenshots/logs:** output of `repro_283.py` at commit 4bd9c7b (each line is writer name, ValidationError count, YAML error count; the printed cache contents are left out):
+
+  ```text
+  concurrent
+  w2 10 0
+  w1 12 0
+  exit codes: 0 0
+  sequential
+  w1 0 0
+  w2 0 0
+  exit codes: 0 0
+  ```
+
+- **My findings:** Concurrent runs had errors, sequential had none.
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: I used the script in WSL to run both modes.
+- What it produced: It showed ValidationErrors in concurrent and none in sequential.
+- Difficulties: The first version crashed on the first error.
+- What changed: I added try except to count errors.
 
 ---
 
