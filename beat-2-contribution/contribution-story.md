@@ -78,7 +78,7 @@ drafted, what you did with the draft.]
 
 ## Why I Chose This Issue
 
-I tried setting a new rule for the scanner and then found an issue that I wanted to work on. I chose this issue because I think it is a good start for me to start contributing to open source projects. I chose an issue and then thought of using the number of stars to filter repos, but I decided to keep working on this issue because it's a good issue to start with. Now the scout rejects Shipnote#3 because the repo has 0 stars, but I still decided to keep working on the issue. I hope to get some experience opening a PR and getting feedback.
+cluv is Python. The scout found cluv#259, and I found cluv#283 myself.
 
 Claim comment (Shipnote#3): https://github.com/HARI9037/Shipnote/issues/3#issuecomment-6645358249
 
@@ -90,8 +90,8 @@ I stepped back from Shipnote#3, and I chose this other issue to work on, mila-iq
 
 - Tool: issue-scout (my search strategy and my rubric); I ran scans with it to find an issue.
 - What it produced: The scout was able to find 100 issues from 39 repos (77 issues from 31 repos after my filters).
-- Difficulties: I think some of them were kind of technical, so I decided to find a more suitable issue to start with.
-- What changed: The rule, to find more issues when I wasn't able to find one.
+- Difficulties: The scans returned 0 issues.
+- What changed: I changed the date range.
 
 ---
 
