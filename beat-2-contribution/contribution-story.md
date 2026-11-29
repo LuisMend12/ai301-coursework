@@ -99,26 +99,26 @@ I stepped back from Shipnote#3, and I chose this other issue to work on, mila-iq
 
 **Problem Description**
 
-[In your own words, what is broken or missing?]
+Two submits overwrite the cache file and one crashes.
 
 **Expected Behavior**
 
-[What should happen?]
+Both submits finish without crashing and the cache stays valid.
 
 **Current Behavior**
 
-[What actually happens?]
+One submit crashes with a ValidationError because the file is empty.
 
 **Affected Components**
 
-[Which parts of the codebase are involved?]
+cache.py: read_cache, write_cache, and disable_cluster
 
 **Toolkit**
 
-- Tool:
-- What it produced:
-- Difficulties:
-- What changed:
+- Tool: I read cache.py in WSL and ran the script.
+- What it produced: It showed the ValidationError with input_value=None.
+- Difficulties: My first guess at the cache path was wrong.
+- What changed: I fixed the path and the check confirmed it.
 
 ---
 
